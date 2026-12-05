@@ -1,91 +1,299 @@
-
 import argparse
 import json
+import hashlib
+
 from pathlib import Path
 
-from so101.simulation_adapter import evaluate_rollout
+from dotenv import load_dotenv
 
-from so101.alloy_integration import (
-    upload_failure,
-    load_diagnosis
+from so101.simulation_adapter import (
+    evaluate_rollout
 )
 
-from so101.recovery import generate_correction
-from so101.robot_executor import prepare_execution
+from so101.alloy_integration import (
+    create_mcap,
+    upload_failure,
+    create_diagnosis_placeholder,
+    load_saved_diagnosis
+)
+
+from so101.recovery import (
+    generate_correction,
+    save_vla_input
+)
+
+from so101.robot_executor import (
+    prepare_execution
+)
+
+load_dotenv()
 
 
-MAX_ATTEMPTS = 5
+INPUT_DIR = Path("inputs")
+
+OUTPUT_DIR = Path("outputs/pipeline")
 
 
 def save_json(path, data):
 
-    Path(path).write_text(
-        json.dumps(data, indent=2, allow_nan=False),
+    path = Path(path)
+
+    path.parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    path.write_text(
+        json.dumps(
+            data,
+            indent=2,
+            allow_nan=False
+        ),
         encoding="utf-8"
     )
 
 
-def process_attempt(
-    rollout_path,
-    attempt=1,
-    diagnosis_path=None
+def process_simulation(
+    simulation_path,
+    offline=False
 ):
 
-    rollout_path = Path(rollout_path)
-    directory = rollout_path.parent
-
-    print(f"\n===== ATTEMPT {attempt} =====")
-
-    # STEP 1: Evaluate Antioch simulation
-
-    rollout, evaluation = evaluate_rollout(
-        rollout_path
+    simulation_path = Path(
+        simulation_path
     )
 
-    # STEP 2: PASS branch
+    digest = hashlib.sha256(
+        simulation_path.read_bytes()
+    ).hexdigest()
+
+    output_dir = OUTPUT_DIR / (
+        simulation_path.stem
+        + "-"
+        + digest[:12]
+    )
+
+    output_dir.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    print("\n" + "=" * 60)
+
+    print(
+        "PROCESSING:",
+        simulation_path.name
+    )
+
+    print(
+        "OUTPUT:",
+        output_dir
+    )
+
+    print("=" * 60)
+
+    # Remove stale handoffs so a failed or
+    # interrupted rerun cannot expose an old approval.
+
+    for filename in [
+        "approved_trajectory.json",
+        "vla_input.json",
+        "result.json"
+    ]:
+
+        (output_dir / filename).unlink(
+            missing_ok=True
+        )
+
+    # =====================================
+    # STEP 1: EVALUATE SIMULATION
+    # =====================================
+
+    rollout, evaluation = evaluate_rollout(
+        simulation_path,
+        output_dir
+    )
+
+    # =====================================
+    # STEP 2: PASS BRANCH
+    # =====================================
 
     if evaluation["passed"]:
 
         print("\nSIMULATION PASSED")
 
-        prepare_execution(
-            rollout_path,
+        trajectory_path = prepare_execution(
+            simulation_path,
             evaluation,
-            directory / "approved_trajectory.json"
+            output_dir
         )
 
-        return {
-            "status": "APPROVED_FOR_HARDWARE_REVIEW",
-            "attempt": attempt
+        result = {
+
+            "simulation": simulation_path.name,
+
+            "evaluation_status": "PASS",
+
+            "next_stage": "HARDWARE_REVIEW",
+
+            "approved_trajectory": str(
+                trajectory_path
+            )
         }
 
-    # STEP 3: FAIL branch
+        save_json(
+            output_dir / "result.json",
+            result
+        )
+
+        return result
+
+    # =====================================
+    # STEP 3: FAIL BRANCH
+    # =====================================
 
     print("\nSIMULATION FAILED")
 
-    receipt_path = directory / "alloy_upload.json"
+    print(
+        "Failed checks:",
+        evaluation["failed_checks"]
+    )
 
-    already_uploaded = False
+    print(
+        "Unknown checks:",
+        evaluation["unknown_checks"]
+    )
 
-    if receipt_path.exists():
-        receipt = json.loads(
-            receipt_path.read_text()
-        )
+    # Export an MCAP file for usable telemetry.
 
-        already_uploaded = (
-            receipt.get("rollout_sha256")
-            == evaluation["rollout_sha256"]
-        )
+    telemetry_usable = (
+        evaluation["checks"].get(
+            "telemetry_valid", {}
+        ).get("status") == "PASS"
 
-    if not already_uploaded:
+        and evaluation["checks"].get(
+            "sample_timing", {}
+        ).get("status") == "PASS"
+    )
 
-        upload_failure(
+    if telemetry_usable:
+
+        create_mcap(
             rollout,
             evaluation,
-            directory
+            output_dir / "failed_run.mcap"
         )
 
-    # STEP 4: Check whether retry is appropriate
+    # =====================================
+    # STEP 4: CREATE ALLOY PLACEHOLDER
+    # =====================================
+
+    diagnosis_path = create_diagnosis_placeholder(
+        evaluation,
+        output_dir
+    )
+
+    # Offline mode performs local evaluation and
+    # creates handoff files without API calls.
+
+    if offline:
+
+        result = {
+            "simulation": simulation_path.name,
+            "evaluation_status": "FAIL",
+            "next_stage": "OFFLINE_EVALUATION",
+            "diagnosis_placeholder": str(
+                diagnosis_path
+            )
+        }
+
+        save_json(
+            output_dir / "result.json",
+            result
+        )
+
+        return result
+
+    # =====================================
+    # STEP 5: LOAD SAVED ALLOY DIAGNOSIS
+    # =====================================
+
+    diagnosis = load_saved_diagnosis(
+        output_dir,
+        evaluation
+    )
+
+    # If a prerecorded Alloy investigation is
+    # already available, no new upload is needed.
+
+    if diagnosis is None:
+
+        if telemetry_usable:
+
+            receipt = upload_failure(
+                rollout,
+                evaluation,
+                output_dir
+            )
+
+            placeholder = json.loads(
+                diagnosis_path.read_text(
+                    encoding="utf-8"
+                )
+            )
+
+            placeholder["storage_path"] = receipt[
+                "storage_path"
+            ]
+
+            save_json(
+                diagnosis_path,
+                placeholder
+            )
+
+        else:
+
+            result = {
+                "simulation": simulation_path.name,
+                "evaluation_status": "FAIL",
+                "next_stage": "ENGINEERING_REVIEW",
+                "reason": "Telemetry is unusable."
+            }
+
+            save_json(
+                output_dir / "result.json",
+                result
+            )
+
+            return result
+
+        print(
+            "\nSave Alloy's investigation in:",
+            diagnosis_path
+        )
+
+        result = {
+
+            "simulation": simulation_path.name,
+
+            "evaluation_status": "FAIL",
+
+            "next_stage": "AWAITING_ALLOY_DIAGNOSIS",
+
+            "diagnosis_file": str(
+                diagnosis_path
+            )
+        }
+
+        save_json(
+            output_dir / "result.json",
+            result
+        )
+
+        return result
+
+    # =====================================
+    # STEP 6: CHECK IF RETRY IS APPROPRIATE
+    # =====================================
 
     unknown_required = set(
         evaluation["unknown_checks"]
@@ -94,146 +302,253 @@ def process_attempt(
     )
 
     infrastructure_checks = {
+        "sufficient_telemetry",
         "telemetry_valid",
-        "rollout_completed",
         "sample_timing",
+        "rollout_completed",
+        "valid_joint_limit_metadata",
+        "complete_contact_monitoring",
+        "initial_cube_position_valid",
         "camera_frames",
         "vla_outputs"
     }
 
-    infrastructure_failures = infrastructure_checks.intersection(
+    infrastructure_failures = set(
         evaluation["failed_checks"]
+    ).intersection(
+        infrastructure_checks
     )
 
     if unknown_required or infrastructure_failures:
 
-        print("Engineering review required.")
-        print("Missing evidence:", sorted(unknown_required))
-        print(
-            "Infrastructure failures:",
-            sorted(infrastructure_failures)
-        )
+        result = {
 
-        return {
-            "status": "ENGINEERING_REVIEW_REQUIRED",
-            "unknown_required": sorted(unknown_required),
+            "simulation": simulation_path.name,
+
+            "evaluation_status": "FAIL",
+
+            "next_stage": "ENGINEERING_REVIEW",
+
+            "missing_evidence": sorted(
+                unknown_required
+            ),
+
             "infrastructure_failures": sorted(
                 infrastructure_failures
             )
         }
 
-    if attempt >= MAX_ATTEMPTS:
+        save_json(
+            output_dir / "result.json",
+            result
+        )
 
-        print("Maximum retry attempts reached.")
+        return result
 
-        return {
-            "status": "RETRY_LIMIT_REACHED"
-        }
-
-    # STEP 5: Obtain Alloy diagnosis
-
-    if diagnosis_path is None:
-
-        print("Waiting for Alloy diagnosis.")
-
-        return {
-            "status": "AWAITING_ALLOY_DIAGNOSIS"
-        }
-
-    diagnosis = load_diagnosis(diagnosis_path)
-
-    # STEP 6: Generate a correction using OpenAI
+    # =====================================
+    # STEP 7: SEND SAVED ALLOY DIAGNOSIS
+    # TO OPENAI
+    # =====================================
 
     correction = generate_correction(
-        original_instruction=rollout.get(
-            "original_instruction",
-            rollout["instruction"]
-        ),
-        current_instruction=rollout["instruction"],
-        alloy_diagnosis=diagnosis,
-        evaluation=evaluation,
-        previous_attempts=rollout.get(
-            "previous_attempts", []
+        rollout,
+        evaluation,
+        diagnosis,
+        output_dir
+    )
+
+    # =====================================
+    # STEP 8: SAVE CORRECTION FOR VLA
+    # =====================================
+
+    if correction.get("retry") is True:
+
+        vla_input = save_vla_input(
+            rollout,
+            evaluation,
+            correction,
+            output_dir
         )
-    )
 
-    save_json(
-        directory / "correction.json",
-        correction
-    )
+        result = {
 
-    if not correction["retry"]:
+            "simulation": simulation_path.name,
 
-        return {
-            "status": "ENGINEERING_REVIEW_REQUIRED"
+            "evaluation_status": "FAIL",
+
+            "next_stage": "VLA_RETRY_READY",
+
+            "revised_instruction": correction[
+                "revised_instruction"
+            ],
+
+            "vla_input_file": str(
+                vla_input
+            )
         }
 
-    # STEP 7: Prepare the next VLA attempt
+    else:
 
-    previous_attempts = rollout.get(
-        "previous_attempts", []
+        result = {
+
+            "simulation": simulation_path.name,
+
+            "evaluation_status": "FAIL",
+
+            "next_stage": "ENGINEERING_REVIEW",
+
+            "reason": correction[
+                "explanation"
+            ]
+        }
+
+    save_json(
+        output_dir / "result.json",
+        result
     )
 
-    history = previous_attempts + [{
-        "attempt": attempt,
-        "instruction": rollout["instruction"],
-        "failed_checks": evaluation["failed_checks"],
-        "correction": correction
-    }]
-
-    next_attempt = {
-        "attempt": attempt + 1,
-        "original_instruction": rollout.get(
-            "original_instruction",
-            rollout["instruction"]
-        ),
-        "instruction": correction["revised_instruction"],
-        "previous_attempts": history
-    }
-
-    next_path = directory / "next_attempt.json"
-
-    save_json(next_path, next_attempt)
-
-    print("\n===== NEXT VLA ATTEMPT =====")
-    print(next_attempt["instruction"])
-
-    return {
-        "status": "RETRY_REQUESTED",
-        "request_file": str(next_path)
-    }
+    return result
 
 
-if __name__ == "__main__":
+def main():
 
-    parser = argparse.ArgumentParser()
-
-    parser.add_argument(
-        "--rollout",
-        required=True
+    parser = argparse.ArgumentParser(
+        description="PreFlight offline robotics pipeline"
     )
 
     parser.add_argument(
-        "--attempt",
-        type=int,
-        default=1
+        "--input",
+        default="inputs",
+        help="Simulation JSON file or directory"
     )
 
     parser.add_argument(
-        "--diagnosis",
-        default=None
+        "--offline",
+        action="store_true",
+        help="Evaluate without API calls"
     )
 
     args = parser.parse_args()
 
-    if not 1 <= args.attempt <= MAX_ATTEMPTS:
-        parser.error("Attempt must be between 1 and 5.")
-
-    result = process_attempt(
-        rollout_path=args.rollout,
-        attempt=args.attempt,
-        diagnosis_path=args.diagnosis
+    INPUT_DIR.mkdir(
+        parents=True,
+        exist_ok=True
     )
 
-    print("\n===== FINAL STATUS =====")
-    print(json.dumps(result, indent=2))
+    OUTPUT_DIR.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    source = Path(args.input)
+
+    if source.is_dir():
+
+        simulation_files = sorted(
+            source.glob("*.json")
+        )
+
+    elif source.is_file():
+
+        simulation_files = [source]
+
+    else:
+
+        parser.error(
+            "Input file or directory does not exist."
+        )
+
+    if not simulation_files:
+
+        print(
+            "No simulation logs available yet."
+        )
+
+        print(
+            "Place teammate JSON files inside inputs/."
+        )
+
+        return
+
+    results = []
+
+    for simulation_path in simulation_files:
+
+        try:
+
+            result = process_simulation(
+                simulation_path,
+                offline=args.offline
+            )
+
+        except Exception as error:
+
+            result = {
+                "simulation": simulation_path.name,
+                "evaluation_status": "ERROR",
+                "error": str(error)
+            }
+
+            print(
+                "\nERROR:",
+                error
+            )
+
+        results.append(result)
+
+    passed = sum(
+        result["evaluation_status"] == "PASS"
+        for result in results
+    )
+
+    failed = sum(
+        result["evaluation_status"] == "FAIL"
+        for result in results
+    )
+
+    errors = sum(
+        result["evaluation_status"] == "ERROR"
+        for result in results
+    )
+
+    total = len(results)
+
+    summary = {
+
+        "total_simulations": total,
+
+        "passed": passed,
+
+        "failed": failed,
+
+        "errors": errors,
+
+        "pass_rate_percent": (
+            100 * passed / total
+            if total else 0
+        ),
+
+        "results": results
+    }
+
+    save_json(
+        OUTPUT_DIR / "summary.json",
+        summary
+    )
+
+    print("\n" + "=" * 60)
+
+    print("FINAL PIPELINE SUMMARY")
+
+    print("=" * 60)
+
+    print(
+        json.dumps(
+            summary,
+            indent=2
+        )
+    )
+
+
+if __name__ == "__main__":
+    main()
