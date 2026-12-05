@@ -15,6 +15,8 @@ services:
         target: /workspace/project/so101
       - source: sim
         target: /workspace/project/sim
+      - source: third_party/rebot-b601-dm
+        target: /workspace/project/third_party/rebot-b601-dm
     ports:
       - name: teleop
         port: 56321

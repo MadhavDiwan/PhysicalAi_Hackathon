@@ -39,3 +39,6 @@ data/
 *.pt
 *.pth
 *.safetensors
+
+# The converted reBot B601-DM model is versioned on purpose; its binary geometry goes through Git LFS
+!/third_party/rebot-b601-dm/**
