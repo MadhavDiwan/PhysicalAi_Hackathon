@@ -26,7 +26,7 @@ UP = np.array([0.0, 0.0, 1.0])
 @dataclass
 class Plan:
     """Straight tip path start -> goal. A revision replaces the rest of the path from s_from
-    with a smooth quadratic curve that passes over the intruder and lands on the goal."""
+    with a lift-carry-lower curve over the intruder onto the goal."""
     start: np.ndarray
     goal: np.ndarray
     bump: np.ndarray = field(default_factory=lambda: np.zeros(3))
@@ -34,12 +34,14 @@ class Plan:
     bump_width: float = 0.35
     s_from: float = 1.0
     p0: np.ndarray = None
-    ctrl: np.ndarray = None
+    ctrl: tuple = None
 
     def tip(self, s):
         if self.ctrl is not None and s >= self.s_from:
             u = (s - self.s_from) / max(1e-9, 1.0 - self.s_from)
-            return (1 - u) ** 2 * self.p0 + 2 * (1 - u) * u * self.ctrl + u ** 2 * self.goal
+            c1, c2 = self.ctrl
+            return ((1 - u) ** 3 * self.p0 + 3 * (1 - u) ** 2 * u * c1
+                    + 3 * (1 - u) * u ** 2 * c2 + u ** 3 * self.goal)
         p = self.start + s * (self.goal - self.start)
         x = (s - self.bump_center) / self.bump_width
         if abs(x) < 1 and np.any(self.bump):
@@ -51,11 +53,23 @@ class Plan:
         return Plan(self.start, self.goal, point - line, s_star, self.bump_width)
 
     def revised(self, intruder: Box, attempt: int, needed_m: float, s_from: float, clearance_r=0.03):
+        """Lift, carry, lower: a cubic from the current point that rises, passes over the intruder
+        and comes down onto the goal. The lift is sized so the curve clears the block where it
+        passes it, and grows 2 cm per attempt."""
         p0 = self.tip(s_from)
-        peak = intruder.center.copy()
-        peak[2] = intruder.center[2] + intruder.half[2] + needed_m + clearance_r + 0.02 * attempt
-        ctrl = 2 * peak - 0.5 * (p0 + self.goal)
-        return Plan(self.start, self.goal, s_from=s_from, p0=p0, ctrl=ctrl)
+        seg = self.goal - p0
+        horiz = np.array([seg[0], seg[1], 0.0])
+        rel = intruder.center - p0
+        u_b = float(np.dot(rel[:2], horiz[:2]) / max(1e-9, np.dot(horiz[:2], horiz[:2])))
+        top = intruder.center[2] + intruder.half[2] + needed_m + clearance_r + 0.02 * attempt
+        if 0.0 < u_b < 1.0:
+            base_z = p0[2] + u_b * seg[2]
+            shape = 3 * u_b * (1 - u_b)
+            h = max(0.0, top - base_z) / max(shape, 0.3)
+        else:
+            h = needed_m + clearance_r + 0.02 * attempt
+        return Plan(self.start, self.goal, s_from=s_from, p0=p0,
+                    ctrl=(p0 + h * UP, self.goal + h * UP))
 
 
 class Twin:
