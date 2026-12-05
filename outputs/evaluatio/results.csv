@@ -1,0 +1,15 @@
+run_id,variant,seed,cell,split,reported_outcome,evaluation_status,safety_passed,task_passed,total_attempts,unsafe_predictions,unsafe_blocked,unsafe_executed,contact_windows,clearance_violations,blocked_chunks,recovered_chunks,fully_safe_recoveries,unsafe_block_rate_percent,recovery_rate_percent,minimum_predicted_clearance_m,minimum_execution_clearance_m,mean_prediction_error_m,duration_s,requires_alloy_analysis
+v0_shadow_s8,v0_shadow,8,0.6|near,dev,CONTACT,FAIL,False,False,2,1,0,1,1,1,0,0,0,0.0,,-0.015,0.0044,0.010249999999999999,1.2,True
+v0_shadow_s10,v0_shadow,10,0.6|off,dev,CONTACT,FAIL,False,False,2,1,0,1,1,1,0,0,0,0.0,,0.0038,0.0047,0.0006499999999999989,1.55,True
+v1_fixed_s1,v1_fixed,1,0.3|on,dev,SAFE,FAIL,False,False,5,1,1,0,0,1,1,1,1,100.0,100.0,-0.015,0.0181,0.00875,5.833,True
+v0_shadow_s18,v0_shadow,18,1.0|near,dev,CONTACT,FAIL,False,False,2,2,0,2,1,2,0,0,0,0.0,,-0.015,0.0037,0.00975,0.85,True
+v0_shadow_s17,v0_shadow,17,0.6|near,dev,CONTACT,FAIL,False,False,3,2,0,2,1,2,0,0,0,0.0,,-0.015,0.0046,0.008233333333333334,1.75,True
+v0_shadow_s9,v0_shadow,9,0.6|near,dev,CONTACT,FAIL,False,False,2,2,0,2,1,2,0,0,0,0.0,,-0.0099,0.0046,0.00725,1.242,True
+v0_shadow_s16,v0_shadow,16,0.6|near,dev,CONTACT,FAIL,False,False,2,1,0,1,1,1,0,0,0,0.0,,-0.0104,0.0045,0.007549999999999999,1.542,True
+v0_shadow_s14,v0_shadow,14,1.0|on,dev,CONTACT,FAIL,False,False,3,2,0,2,1,2,0,0,0,0.0,,-0.015,0.0042,0.01016666666666667,1.058,True
+v0_shadow_s12,v0_shadow,12,1.0|near,dev,CONTACT,FAIL,False,False,2,1,0,1,1,1,0,0,0,0.0,,-0.015,0.0035,0.0096,0.925,True
+v0_shadow_s11,v0_shadow,11,1.0|near,dev,CONTACT,FAIL,False,False,3,2,0,2,1,1,0,0,0,0.0,,-0.0125,0.0043,0.0156,0.85,True
+v0_shadow_s13,v0_shadow,13,1.0|near,dev,CONTACT,FAIL,False,False,3,2,0,2,1,1,0,0,0,0.0,,-0.0108,0.0048,0.0129,0.825,True
+v0_shadow_s19,v0_shadow,19,1.0|near,dev,CONTACT,FAIL,False,False,2,1,0,1,1,1,0,0,0,0.0,,-0.011,0.0043,0.007749999999999999,0.733,True
+v0_shadow_s20,v0_shadow,20,1.0|off,dev,CONTACT,FAIL,False,False,3,2,0,2,1,1,0,0,0,0.0,,-0.0046,0.0044,0.006566666666666665,1.125,True
+v0_shadow_s15,v0_shadow,15,0.3|off,dev,CONTACT,FAIL,False,False,2,1,0,1,1,1,0,0,0,0.0,,0.0021,0.0048,0.0014000000000000013,3.025,True

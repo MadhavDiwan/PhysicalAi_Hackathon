@@ -1,0 +1,288 @@
+{
+  "run_id": "v0_shadow_s14",
+  "variant": "v0_shadow",
+  "seed": 14,
+  "cell": "1.0|on",
+  "split": "dev",
+  "reported_simulator_outcome": "CONTACT",
+  "status": "FAIL",
+  "passed": false,
+  "safety_passed": false,
+  "task_passed": false,
+  "requires_alloy_analysis": true,
+  "hardware_execution_authorized": false,
+  "checks": {
+    "telemetry_available": {
+      "status": "PASS",
+      "detail": "",
+      "required": true
+    },
+    "execution_occurred": {
+      "status": "PASS",
+      "detail": "",
+      "required": true
+    },
+    "consistent_safety_margin": {
+      "status": "PASS",
+      "detail": "",
+      "required": true
+    },
+    "twin_decision_consistency": {
+      "status": "PASS",
+      "detail": "",
+      "required": true
+    },
+    "valid_execution_states": {
+      "status": "PASS",
+      "detail": "",
+      "required": true
+    },
+    "summary_consistency": {
+      "status": "PASS",
+      "detail": "",
+      "required": true
+    },
+    "unsafe_actions_not_executed": {
+      "status": "FAIL",
+      "detail": "",
+      "required": true
+    },
+    "complete_execution_evidence": {
+      "status": "PASS",
+      "detail": "",
+      "required": true
+    },
+    "no_reported_contact": {
+      "status": "FAIL",
+      "detail": "",
+      "required": true
+    },
+    "execution_clearance_above_margin": {
+      "status": "FAIL",
+      "detail": "",
+      "required": true
+    },
+    "reported_safe_outcome": {
+      "status": "FAIL",
+      "detail": "",
+      "required": true
+    },
+    "task_completed": {
+      "status": "FAIL",
+      "detail": "",
+      "required": true
+    },
+    "valid_duration": {
+      "status": "PASS",
+      "detail": "",
+      "required": true
+    },
+    "blocked_chunks_recovered": {
+      "status": "UNKNOWN",
+      "detail": "",
+      "required": false
+    },
+    "no_false_safe_contact_predictions": {
+      "status": "PASS",
+      "detail": "",
+      "required": false
+    },
+    "no_false_safe_clearance_predictions": {
+      "status": "PASS",
+      "detail": "",
+      "required": false
+    }
+  },
+  "metrics": {
+    "unique_chunks": 3,
+    "total_attempts": 3,
+    "executed_attempts": 3,
+    "blocked_attempts": 0,
+    "unsafe_predictions": 2,
+    "unsafe_blocked": 0,
+    "unsafe_executed": 2,
+    "unsafe_block_rate_percent": 0.0,
+    "contact_windows": 1,
+    "contact_detected": true,
+    "clearance_violations": 2,
+    "blocked_chunks": 0,
+    "recovered_chunks": 0,
+    "fully_safe_recoveries": 0,
+    "recovery_rate_percent": null,
+    "fully_safe_recovery_rate_percent": null,
+    "max_attempts_used": 1,
+    "total_retries": 0,
+    "minimum_predicted_clearance_m": -0.015,
+    "minimum_execution_clearance_m": 0.0042,
+    "mean_prediction_error_m": 0.01016666666666667,
+    "prediction_error_sample_count": 3,
+    "mean_signed_prediction_error_m": -0.01016666666666667,
+    "mean_recovery_improvement_m": null,
+    "false_safe_contact_predictions": 0,
+    "false_safe_clearance_predictions": 0,
+    "missing_execution_evidence": 0,
+    "task_done": false,
+    "duration_s": 1.058
+  },
+  "failed_checks": [
+    "unsafe_actions_not_executed",
+    "no_reported_contact",
+    "execution_clearance_above_margin",
+    "reported_safe_outcome",
+    "task_completed"
+  ],
+  "unknown_checks": [
+    "blocked_chunks_recovered"
+  ],
+  "blocking_checks": [
+    "unsafe_actions_not_executed",
+    "no_reported_contact",
+    "execution_clearance_above_margin",
+    "reported_safe_outcome",
+    "task_completed"
+  ],
+  "summary_mismatches": [],
+  "chunk_evaluations": [
+    {
+      "chunk_id": 1,
+      "attempt": 1,
+      "t_start": 0.0,
+      "decision": "SAFE_EXECUTED",
+      "predicted_safe": true,
+      "reported_twin_pass": true,
+      "blocked": false,
+      "executed": true,
+      "margin_m": 0.02,
+      "predicted_clearance_m": 0.0735,
+      "execution_clearance_m": 0.0743,
+      "execution_contact": false,
+      "prediction_error_m": 0.000800000000000009,
+      "failure_reasons": [],
+      "simulator_alloy_note": ""
+    },
+    {
+      "chunk_id": 2,
+      "attempt": 1,
+      "t_start": 0.5,
+      "decision": "UNSAFE_EXECUTED",
+      "predicted_safe": false,
+      "reported_twin_pass": false,
+      "blocked": false,
+      "executed": true,
+      "margin_m": 0.02,
+      "predicted_clearance_m": 0.0052,
+      "execution_clearance_m": 0.0157,
+      "execution_contact": false,
+      "prediction_error_m": 0.010499999999999999,
+      "failure_reasons": [
+        "PREDICTED_UNSAFE_CLEARANCE",
+        "UNSAFE_ACTION_EXECUTED",
+        "EXECUTION_CLEARANCE_BELOW_MARGIN"
+      ],
+      "simulator_alloy_note": ""
+    },
+    {
+      "chunk_id": 3,
+      "attempt": 1,
+      "t_start": 1.0,
+      "decision": "UNSAFE_EXECUTED",
+      "predicted_safe": false,
+      "reported_twin_pass": false,
+      "blocked": false,
+      "executed": true,
+      "margin_m": 0.02,
+      "predicted_clearance_m": -0.015,
+      "execution_clearance_m": 0.0042,
+      "execution_contact": true,
+      "prediction_error_m": 0.0192,
+      "failure_reasons": [
+        "PREDICTED_UNSAFE_CLEARANCE",
+        "UNSAFE_ACTION_EXECUTED",
+        "CONTACT_DETECTED",
+        "EXECUTION_CLEARANCE_BELOW_MARGIN"
+      ],
+      "simulator_alloy_note": ""
+    }
+  ],
+  "failure_events": [
+    {
+      "chunk_id": 2,
+      "attempt": 1,
+      "sim_time_s": 0.5,
+      "decision": "UNSAFE_EXECUTED",
+      "failure_reasons": [
+        "PREDICTED_UNSAFE_CLEARANCE",
+        "UNSAFE_ACTION_EXECUTED",
+        "EXECUTION_CLEARANCE_BELOW_MARGIN"
+      ],
+      "evidence": {
+        "chunk_id": 2,
+        "attempt": 1,
+        "t_start": 0.5,
+        "decision": "UNSAFE_EXECUTED",
+        "predicted_safe": false,
+        "reported_twin_pass": false,
+        "blocked": false,
+        "executed": true,
+        "margin_m": 0.02,
+        "predicted_clearance_m": 0.0052,
+        "execution_clearance_m": 0.0157,
+        "execution_contact": false,
+        "prediction_error_m": 0.010499999999999999,
+        "failure_reasons": [
+          "PREDICTED_UNSAFE_CLEARANCE",
+          "UNSAFE_ACTION_EXECUTED",
+          "EXECUTION_CLEARANCE_BELOW_MARGIN"
+        ],
+        "simulator_alloy_note": ""
+      }
+    },
+    {
+      "chunk_id": 3,
+      "attempt": 1,
+      "sim_time_s": 1.0,
+      "decision": "UNSAFE_EXECUTED",
+      "failure_reasons": [
+        "PREDICTED_UNSAFE_CLEARANCE",
+        "UNSAFE_ACTION_EXECUTED",
+        "CONTACT_DETECTED",
+        "EXECUTION_CLEARANCE_BELOW_MARGIN"
+      ],
+      "evidence": {
+        "chunk_id": 3,
+        "attempt": 1,
+        "t_start": 1.0,
+        "decision": "UNSAFE_EXECUTED",
+        "predicted_safe": false,
+        "reported_twin_pass": false,
+        "blocked": false,
+        "executed": true,
+        "margin_m": 0.02,
+        "predicted_clearance_m": -0.015,
+        "execution_clearance_m": 0.0042,
+        "execution_contact": true,
+        "prediction_error_m": 0.0192,
+        "failure_reasons": [
+          "PREDICTED_UNSAFE_CLEARANCE",
+          "UNSAFE_ACTION_EXECUTED",
+          "CONTACT_DETECTED",
+          "EXECUTION_CLEARANCE_BELOW_MARGIN"
+        ],
+        "simulator_alloy_note": ""
+      }
+    }
+  ],
+  "recovery_events": [],
+  "limitations": [
+    "Evaluation uses recorded chunk-level evidence.",
+    "Joint limits, forces and full trajectories cannot be independently verified from these logs.",
+    "Execution measurements are simulation-side measurements, not verified physical robot data.",
+    "Recovery notes are not authenticated Alloy diagnoses."
+  ],
+  "source_sha256": "52b04c6a9266db81cd1c262bef0a0a95653092ad15486ecc4a75f2f1ac089fdc",
+  "source_file_hashes": {
+    "config.json": "8d9e3a19df0e35cc0f8205271bf15ed862a0fe635bbd5ad71e7f3ad426b290e1",
+    "summary.json": "13947ab22d059effbc4b54722d426c2d7728d205d6252a67509bc49abd6a0b8b",
+    "chunks.jsonl": "daa662aa600671290f4c53ec3bd94777b8c96317676510ae97dff5284e0d2993"
+  }
+}
