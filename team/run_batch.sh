@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Run twin-check seeds on Antioch and download each run's logs into runs/.
 # Usage: bash team/run_batch.sh FIRST_SEED LAST_SEED [VARIANT ...]   (default variants: shadow fixed)
+# After each run, team/alloy_sync.sh evaluates it and uploads it to Alloy (needs .env). ALLOY_SYNC=0 to skip.
 set -u
 first=$1; last=$2; shift 2
 variants=${*:-shadow fixed}
@@ -21,6 +22,8 @@ for seed in $(seq "$first" "$last"); do
         uv run --no-sync antioch scenario download "$id" --artifact "$f" --output "$dir/$f" >/dev/null 2>&1 \
           || echo "  could not download $f for $id"
       done
+      # Every finished run is evaluated and sent to Alloy. Set ALLOY_SYNC=0 to skip.
+      if [ "${ALLOY_SYNC:-1}" != "0" ]; then bash team/alloy_sync.sh runs || true; fi
     fi
   done
 done

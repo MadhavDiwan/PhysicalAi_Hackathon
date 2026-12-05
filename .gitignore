@@ -43,3 +43,4 @@ data/
 runs/
 runs_fake/
 alloy_mcap/
+runs/_evaluation/

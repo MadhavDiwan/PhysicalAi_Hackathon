@@ -101,14 +101,24 @@ def main(root, upload, eval_dir=None):
                      "seed": cfg["seed"], "variant": cfg["variant"], "outcome": summ["outcome"], "uploaded": ""})
     print(f"wrote {len(rows)} MCAP files to {OUT_DIR}/")
     if upload:
-        from dotenv import load_dotenv
-        from alloy import storage
-        load_dotenv()
-        with storage.connect() as store:
-            for r in rows:
-                res = store.upload_file(r["file"], path=r["remote"])
-                r["uploaded"] = str(res)
-                print("uploaded", r["remote"])
+        done_path = os.path.join(OUT_DIR, "uploaded.txt")
+        done = set(open(done_path).read().split()) if os.path.exists(done_path) else set()
+        todo = [r for r in rows if r["remote"] not in done]
+        print(f"{len(todo)} new, {len(rows) - len(todo)} already in Alloy")
+        if todo:
+            from dotenv import load_dotenv
+            from alloy import storage
+            load_dotenv()
+            with storage.connect() as store, open(done_path, "a") as log:
+                for r in todo:
+                    try:
+                        r["uploaded"] = str(store.upload_file(r["file"], path=r["remote"]))
+                    except Exception as e:  # keep going, retry on next sync
+                        print("upload failed", r["remote"], e)
+                        continue
+                    log.write(r["remote"] + "\n")
+                    log.flush()
+                    print("uploaded", r["remote"])
     with open(os.path.join(OUT_DIR, "index.csv"), "w", newline="") as f:
         wr = csv.DictWriter(f, fieldnames=list(rows[0]) if rows else ["file"])
         wr.writeheader()
