@@ -121,6 +121,7 @@ Gate and margin code live in `sim/` because Antioch only syncs `sim/` and `so101
 - **Nancy Nguyen:** twin check design, gate, evaluation and analysis
 - **Apurva Lohia:** run evaluation and the Alloy pipeline
 - **Madhav Diwan:** SO-101 workcell scene and repository
-- **Albert, Rei:** batch runs, video, slides and README
+- **Rei:** shadow dev runs 8–15, fixed runs 9–14, README draft
+- **Albert:** fixed runs 15–20, holdout runs 108–110, video
 
 Built on the Antioch hackathon starter. See [`UPSTREAM.md`](UPSTREAM.md) for sources and asset usage.
