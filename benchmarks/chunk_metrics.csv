@@ -1,0 +1,3 @@
+reference,split,runs,attempts,true_positive,false_positive,false_negative,true_negative,precision,recall,specificity
+observed_contact,dev,13,31,13,7,0,11,0.65,1.0,0.6111111111111112
+observed_below_20mm,dev,13,31,17,3,0,11,0.85,1.0,0.7857142857142857

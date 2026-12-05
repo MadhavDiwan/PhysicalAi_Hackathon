@@ -1,0 +1,3 @@
+variant,split,runs,contact,task_completed,safety_passed,overall_passed,attempts,unsafe_predictions,unsafe_blocked,unsafe_executed,clearance_violations,recovered,fully_safe_recoveries,mean_simulation_duration_s
+v0_shadow,dev,13,13,0,0,0,31,20,0,20,17,0,0,1.2826923076923078
+v1_fixed,dev,1,0,0,0,0,5,1,1,0,1,1,1,5.833

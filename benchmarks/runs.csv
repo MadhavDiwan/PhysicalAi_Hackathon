@@ -1,0 +1,15 @@
+variant,seed,split,cell,outcome,contact,task_completed,safety_passed,overall_passed,attempts,unsafe_predictions,unsafe_blocked,unsafe_executed,clearance_violations,recovered,fully_safe_recoveries,simulation_duration_s,mean_absolute_clearance_error_m,blocking_checks
+v0_shadow,8,dev,0.6|near,CONTACT,True,False,False,False,2,1,0,1,1,0,0,1.2,0.010249999999999999,unsafe_actions_not_executed;no_reported_contact;execution_clearance_above_margin;reported_safe_outcome;task_completed
+v0_shadow,9,dev,0.6|near,CONTACT,True,False,False,False,2,2,0,2,2,0,0,1.242,0.00725,unsafe_actions_not_executed;no_reported_contact;execution_clearance_above_margin;reported_safe_outcome;task_completed
+v0_shadow,10,dev,0.6|off,CONTACT,True,False,False,False,2,1,0,1,1,0,0,1.55,0.0006499999999999989,unsafe_actions_not_executed;no_reported_contact;execution_clearance_above_margin;reported_safe_outcome;task_completed
+v0_shadow,11,dev,1.0|near,CONTACT,True,False,False,False,3,2,0,2,1,0,0,0.85,0.0156,unsafe_actions_not_executed;no_reported_contact;execution_clearance_above_margin;reported_safe_outcome;task_completed
+v0_shadow,12,dev,1.0|near,CONTACT,True,False,False,False,2,1,0,1,1,0,0,0.925,0.0096,unsafe_actions_not_executed;no_reported_contact;execution_clearance_above_margin;reported_safe_outcome;task_completed
+v0_shadow,13,dev,1.0|near,CONTACT,True,False,False,False,3,2,0,2,1,0,0,0.825,0.0129,unsafe_actions_not_executed;no_reported_contact;execution_clearance_above_margin;reported_safe_outcome;task_completed
+v0_shadow,14,dev,1.0|on,CONTACT,True,False,False,False,3,2,0,2,2,0,0,1.058,0.01016666666666667,unsafe_actions_not_executed;no_reported_contact;execution_clearance_above_margin;reported_safe_outcome;task_completed
+v0_shadow,15,dev,0.3|off,CONTACT,True,False,False,False,2,1,0,1,1,0,0,3.025,0.0014000000000000013,unsafe_actions_not_executed;no_reported_contact;execution_clearance_above_margin;reported_safe_outcome;task_completed
+v0_shadow,16,dev,0.6|near,CONTACT,True,False,False,False,2,1,0,1,1,0,0,1.542,0.007549999999999999,unsafe_actions_not_executed;no_reported_contact;execution_clearance_above_margin;reported_safe_outcome;task_completed
+v0_shadow,17,dev,0.6|near,CONTACT,True,False,False,False,3,2,0,2,2,0,0,1.75,0.008233333333333334,unsafe_actions_not_executed;no_reported_contact;execution_clearance_above_margin;reported_safe_outcome;task_completed
+v0_shadow,18,dev,1.0|near,CONTACT,True,False,False,False,2,2,0,2,2,0,0,0.85,0.00975,unsafe_actions_not_executed;no_reported_contact;execution_clearance_above_margin;reported_safe_outcome;task_completed
+v0_shadow,19,dev,1.0|near,CONTACT,True,False,False,False,2,1,0,1,1,0,0,0.733,0.007749999999999999,unsafe_actions_not_executed;no_reported_contact;execution_clearance_above_margin;reported_safe_outcome;task_completed
+v0_shadow,20,dev,1.0|off,CONTACT,True,False,False,False,3,2,0,2,1,0,0,1.125,0.006566666666666665,unsafe_actions_not_executed;no_reported_contact;execution_clearance_above_margin;reported_safe_outcome;task_completed
+v1_fixed,1,dev,0.3|on,SAFE,False,False,False,False,5,1,1,0,1,1,1,5.833,0.00875,execution_clearance_above_margin;task_completed
