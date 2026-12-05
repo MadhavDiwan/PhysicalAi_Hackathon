@@ -1,5 +1,19 @@
 # SO-101 workcell benchmarks
 
+## Submission benchmark
+
+The committed [submission metrics](../results/metrics.json) and [matched outcomes by seed](../results/pairs.csv) cover a larger run set than the CSV snapshot below.
+
+| Benchmark | Result |
+|---|---|
+| Shadow development chunks | 20/20 contact windows flagged across 46 chunks. 9 extra flags across 26 chunks without contact |
+| Matched development runs | Contact on 19/19 shadow runs and 0/19 fixed runs. 2/19 fixed runs reached the task tolerance |
+| Matched holdout runs | Contact on 3/3 shadow runs and 0/3 fixed runs |
+
+These numbers come from the committed metrics files. To regenerate them, run `python -m team.eval.final_metrics results/runs` once the full raw run set is available locally. The raw logs for that full set are absent from this checkout.
+
+## Earlier 14-run snapshot
+
 The saved runs contain 13 shadow runs (seeds 8–20) and one fixed-gate run (seed 1). All are on the development split. The chunk benchmark uses raw run telemetry under `outputs/`. The run benchmark uses the corresponding reports in `outputs/evaluatio/all_evaluations.json`. Exact duplicate run inputs are counted once.
 
 ## Does the evaluator flag risky chunks?
