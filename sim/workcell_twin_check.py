@@ -4,7 +4,7 @@ from typing import Literal
 
 import antioch
 
-from sim.motion import WebmVideo, dls, min_jerk, rgb_frame
+from sim.motion import Telemetry, WebmVideo, dls, min_jerk, rgb_frame
 from sim.workcell import (ARM, CUBES, DROP_M, DT, HOVER_GAP_M, IK_DAMPING, IK_GAIN, IK_MAX_STEP_RAD,
                           ROBOT_YAW_DEG, SETTLE_S, VIDEO_EVERY, _repair_transform_order)
 from so101.recording import KEYS, dof_indices, to_sim
@@ -116,16 +116,21 @@ def so101_workcell_twin_check(
     set_camera_view(eye=[0.8, 0.35, 0.8], target=[0.0, -0.02, 0.47])
     antioch.capture_viewport()
     recorder = WebmVideo(output / f"twin_check_{variant}_s{seed}.webm", fps=round(1 / (DT * VIDEO_EVERY))) if video else None
+    telemetry = Telemetry(KEYS)
 
     def capture(step):
+        telemetry.at(step * DT)
         if recorder is not None and step % VIDEO_EVERY == 0:
             frame = rgb_frame(antioch.capture_viewport())
             if frame is not None:
                 recorder.add(frame)
+                telemetry.frame(frame)
 
     delay = LatencyBuffer(latency_steps)
     q_cmd = ready.copy()
     step = 0
+    telemetry.at(0.0)
+    telemetry.phase(f"seed {seed}, {variant}: settle")
     for _ in range(round(SETTLE_S / DT)):
         robot.set_dof_position_targets([delay(q_cmd)], dof_indices=indices)
         world.step(render=True)
@@ -172,6 +177,9 @@ def so101_workcell_twin_check(
             row = dict(t_start=round(step * DT - t0, 3), chunk_id=cid, attempt=attempt, cell=cell_key(sc),
                        margin_m=gate.margin, twin_min_clearance_m=round(predicted, 4), twin_pass=ok,
                        blocked=blocked, executed=not blocked)
+            telemetry.signal("twin_prediction_mm", 1000 * predicted)
+            telemetry.phase(f"move {cid} try {attempt}: {'BLOCKED' if blocked else 'RUN'}, "
+                            f"twin {1000 * predicted:.1f} mm (margin {1000 * gate.margin:.0f} mm)")
             if blocked:
                 log.chunk(**row, real_min_clearance_m=None, real_contact_in_window=None,
                           alloy_note="lift path over intruder")
@@ -198,7 +206,11 @@ def so101_workcell_twin_check(
                     extra = others.get_world_poses()[0].numpy()
                     pts += list(extra)
                     radii += [LINK_R] * len(extra)
-                chunk_min = min(chunk_min, real_clearance(pts, radii, intruder))
+                now = real_clearance(pts, radii, intruder)
+                chunk_min = min(chunk_min, now)
+                telemetry.joints(robot.get_dof_positions().numpy()[0, indices])
+                telemetry.signal("real_clearance_mm", 1000 * now)
+                telemetry.signal("margin_mm", 1000 * gate.margin)
                 if chunk_min < TOUCH_M:
                     break
             min_real = min(min_real, chunk_min)
@@ -215,12 +227,14 @@ def so101_workcell_twin_check(
 
     tip_end = tips.get_world_poses()[0].numpy()[0]
     task_done = outcome == "SAFE" and float(np.linalg.norm(tip_end - hover)) <= 0.01
+    telemetry.phase(f"outcome: {outcome}, task_done={task_done}")
     summary = log.close(outcome, task_done, round(step * DT - t0, 3))
     if recorder is not None:
         recorder.close()
         run.add_artifact(output / f"twin_check_{variant}_s{seed}.webm", description="Gate run")
     for name in ("config.json", "chunks.jsonl", "summary.json"):
         run.add_artifact(Path(log.dir) / name, description=f"gate log {name}")
-    run.add_results({**summary, "seed": seed, "variant": variant, "min_real_clearance_m": min_real,
-                     "margin_m": gate.margin, "latency_steps": latency_steps, "log_dir": log.dir})
+    run.add_results({**summary, "seed": seed, "variant": variant, "min_real_clearance_m": min_real if math.isfinite(min_real) else None,
+                     "margin_m": gate.margin, "latency_steps": latency_steps, "log_dir": log.dir,
+                     "telemetry_frames": telemetry.frames})
     run.check("run finished", True, detail=f"{outcome}, task_done={task_done}")
