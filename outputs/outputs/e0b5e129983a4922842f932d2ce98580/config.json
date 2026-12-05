@@ -1,0 +1,19 @@
+{
+  "run_id": "v0_shadow_s15",
+  "variant": "v0_shadow",
+  "cell": "0.3|off",
+  "seed": 15,
+  "split": "dev",
+  "speed_scale": 0.3,
+  "intruder": {
+    "path_frac": 0.5585,
+    "lateral_m": -0.0371,
+    "height_m": 0.0248
+  },
+  "real_noise": {
+    "command_latency_s": 0.0119
+  },
+  "inject_unsafe": null,
+  "latency_steps": 1,
+  "margin_m": 0.02
+}
