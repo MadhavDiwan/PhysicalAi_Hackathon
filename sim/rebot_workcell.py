@@ -1,17 +1,11 @@
 """Seeed reBot Arm B601-DM on the Alloy workcell: unfold, hover square over a cube, fold back, on video.
 
-The B601 is not in the Antioch catalog. This scenario references the USD converted from Seeed's
-URDF (github.com/Seeed-Projects/reBot-DevArm, CERN-OHL-W-2.0) from a folder on the session.
-That folder is git-ignored and so is never synced; copy it to the session, then run there:
+The B601 is not in the Antioch catalog. Its USD, converted from Seeed's URDF (CERN-OHL-W-2.0),
+is versioned in third_party/rebot-b601-dm/ with the geometry in Git LFS; that folder's README has
+the provenance and modifications. antioch.yaml syncs it to /workspace/project, so it reaches every
+session. With Git LFS installed (or after `git lfs pull`):
 
-    tar -czf /tmp/rebot-b601.tgz -C models/rebot-b601-dm-usd ReBot_Arm_DM
-    uv run --no-sync antioch service cp --session "$SESSION" /tmp/rebot-b601.tgz \\
-        sim:/workspace/project/rebot-b601.tgz
-    uv run --no-sync antioch service exec --session "$SESSION" -- \\
-        mkdir -p /workspace/project/models/rebot-b601-dm-usd
-    uv run --no-sync antioch service exec --session "$SESSION" -- \\
-        tar -xzf /workspace/project/rebot-b601.tgz -C /workspace/project/models/rebot-b601-dm-usd
-    uv run --no-sync antioch scenario run rebot_workcell --session "$SESSION" --no-stream
+    uv run --no-sync antioch scenario run rebot_workcell --no-stream
 """
 
 from typing import Literal
@@ -38,7 +32,7 @@ READY_RAD = (0.0, -1.50, -1.33, 1.38, 0.0, 0.0)
 ORIENTATION_WEIGHT = 0.3
 IK_GAIN, IK_DAMPING, IK_MAX_STEP_RAD = 0.25, 0.05, 0.02
 VIDEO_EVERY = 4  # capture every 4th 120 Hz step: 30 fps, so the video plays in real time
-ROBOT_USD = "models/rebot-b601-dm-usd/ReBot_Arm_DM/ReBot_Arm_DM.usda"
+ROBOT_USD = "third_party/rebot-b601-dm/ReBot_Arm_DM/ReBot_Arm_DM.usda"
 
 
 @antioch.scenario(
@@ -78,9 +72,13 @@ def rebot_workcell(
         usd_path = Path(os.environ.get("ANTIOCH_PROJECT_DIR", ".")) / usd_path
     if not usd_path.is_file():
         raise FileNotFoundError(
-            f"{usd_path} is not on this session. models/ is git-ignored and never synced: copy the "
-            "converted B601 to the session first (commands in sim/rebot_workcell.py) and run with --session."
+            f"{usd_path} is not on this session: check that antioch.yaml syncs third_party/rebot-b601-dm "
+            "(see antioch.example.yaml)."
         )
+    geometry = usd_path.parent / "payloads" / "geometries.usd"
+    with geometry.open("rb") as file:
+        if file.read(24).startswith(b"version https://git-lfs"):
+            raise FileNotFoundError(f"{geometry} is a Git LFS pointer, not the meshes: run `git lfs pull`.")
 
     world = antioch.world()
     stage = antioch.stage()
