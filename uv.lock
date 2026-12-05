@@ -129,6 +129,7 @@ dependencies = [
     { name = "alloy-sdk" },
     { name = "antioch-sim" },
     { name = "mcap" },
+    { name = "numpy" },
     { name = "openai" },
     { name = "python-dotenv" },
 ]
@@ -154,6 +155,7 @@ requires-dist = [
     { name = "lerobot", extras = ["dataset"], marker = "extra == 'dataset'", specifier = "==0.6.1" },
     { name = "lerobot", extras = ["feetech", "hardware"], marker = "extra == 'hardware'", specifier = "==0.6.1" },
     { name = "mcap", specifier = ">=1.7.0" },
+    { name = "numpy", specifier = ">=2.2.6" },
     { name = "openai", specifier = ">=3.64.0" },
     { name = "python-dotenv", specifier = ">=1.2.4" },
 ]
