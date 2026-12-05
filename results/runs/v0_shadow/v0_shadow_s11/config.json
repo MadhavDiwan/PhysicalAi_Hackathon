@@ -1,0 +1,22 @@
+{
+  "run_id": "v0_shadow_s11",
+  "variant": "v0_shadow",
+  "cell": "1.0|near",
+  "seed": 11,
+  "split": "dev",
+  "speed_scale": 1.0,
+  "intruder": {
+    "path_frac": 0.6927,
+    "lateral_m": 0.0225,
+    "height_m": -0.0029
+  },
+  "real_noise": {
+    "command_latency_s": 0.0428
+  },
+  "inject_unsafe": {
+    "chunk_id": 2,
+    "kind": "too_fast"
+  },
+  "latency_steps": 5,
+  "margin_m": 0.02
+}

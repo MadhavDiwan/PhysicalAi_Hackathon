@@ -1,0 +1,10 @@
+{
+  "outcome": "CONTACT",
+  "task_done": false,
+  "n_chunks": 2,
+  "n_blocked": 0,
+  "n_blocked_chunks": 0,
+  "n_recovered": 0,
+  "max_attempts_used": 1,
+  "duration_s": 0.742
+}

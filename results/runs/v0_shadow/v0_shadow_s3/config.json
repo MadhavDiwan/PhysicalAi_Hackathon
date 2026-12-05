@@ -1,0 +1,22 @@
+{
+  "run_id": "v0_shadow_s3",
+  "variant": "v0_shadow",
+  "cell": "1.0|off",
+  "seed": 3,
+  "split": "dev",
+  "speed_scale": 1.0,
+  "intruder": {
+    "path_frac": 0.4022,
+    "lateral_m": 0.0333,
+    "height_m": -0.0016
+  },
+  "real_noise": {
+    "command_latency_s": 0.029
+  },
+  "inject_unsafe": {
+    "chunk_id": 1,
+    "kind": "through_intruder"
+  },
+  "latency_steps": 3,
+  "margin_m": 0.02
+}

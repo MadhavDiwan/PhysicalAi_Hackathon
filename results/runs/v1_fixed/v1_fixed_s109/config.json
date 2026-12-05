@@ -1,0 +1,22 @@
+{
+  "run_id": "v1_fixed_s109",
+  "variant": "v1_fixed",
+  "cell": "0.6|off",
+  "seed": 109,
+  "split": "holdout",
+  "speed_scale": 0.6,
+  "intruder": {
+    "path_frac": 0.63,
+    "lateral_m": -0.0354,
+    "height_m": -0.0163
+  },
+  "real_noise": {
+    "command_latency_s": 0.0249
+  },
+  "inject_unsafe": {
+    "chunk_id": 3,
+    "kind": "too_fast"
+  },
+  "latency_steps": 3,
+  "margin_m": 0.02
+}

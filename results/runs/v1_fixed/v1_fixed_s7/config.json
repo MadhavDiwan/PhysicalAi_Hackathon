@@ -1,0 +1,22 @@
+{
+  "run_id": "v1_fixed_s7",
+  "variant": "v1_fixed",
+  "cell": "0.3|off",
+  "seed": 7,
+  "split": "dev",
+  "speed_scale": 0.3,
+  "intruder": {
+    "path_frac": 0.5079,
+    "lateral_m": -0.0361,
+    "height_m": 0.0193
+  },
+  "real_noise": {
+    "command_latency_s": 0.0047
+  },
+  "inject_unsafe": {
+    "chunk_id": 1,
+    "kind": "too_fast"
+  },
+  "latency_steps": 1,
+  "margin_m": 0.02
+}

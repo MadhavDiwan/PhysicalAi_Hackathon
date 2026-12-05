@@ -1,0 +1,22 @@
+{
+  "run_id": "v0_shadow_s108",
+  "variant": "v0_shadow",
+  "cell": "0.3|on",
+  "seed": 108,
+  "split": "holdout",
+  "speed_scale": 0.3,
+  "intruder": {
+    "path_frac": 0.8022,
+    "lateral_m": -0.0092,
+    "height_m": -0.0134
+  },
+  "real_noise": {
+    "command_latency_s": 0.0098
+  },
+  "inject_unsafe": {
+    "chunk_id": 1,
+    "kind": "through_intruder"
+  },
+  "latency_steps": 1,
+  "margin_m": 0.02
+}

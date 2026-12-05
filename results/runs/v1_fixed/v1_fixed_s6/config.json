@@ -1,0 +1,19 @@
+{
+  "run_id": "v1_fixed_s6",
+  "variant": "v1_fixed",
+  "cell": "0.3|near",
+  "seed": 6,
+  "split": "dev",
+  "speed_scale": 0.3,
+  "intruder": {
+    "path_frac": 0.544,
+    "lateral_m": -0.0191,
+    "height_m": -0.03
+  },
+  "real_noise": {
+    "command_latency_s": 0.0331
+  },
+  "inject_unsafe": null,
+  "latency_steps": 4,
+  "margin_m": 0.02
+}

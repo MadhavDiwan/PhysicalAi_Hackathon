@@ -1,0 +1,10 @@
+{
+  "outcome": "SAFE_STOP",
+  "task_done": false,
+  "n_chunks": 1,
+  "n_blocked": 3,
+  "n_blocked_chunks": 1,
+  "n_recovered": 0,
+  "max_attempts_used": 3,
+  "duration_s": 0.0
+}
