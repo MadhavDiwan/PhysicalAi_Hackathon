@@ -1,0 +1,84 @@
+{
+  "config": {
+    "run_id": "v0_shadow_s14",
+    "variant": "v0_shadow",
+    "cell": "1.0|on",
+    "seed": 14,
+    "split": "dev",
+    "speed_scale": 1.0,
+    "intruder": {
+      "path_frac": 0.6521,
+      "lateral_m": 0.0022,
+      "height_m": -0.0152
+    },
+    "real_noise": {
+      "command_latency_s": 0.0368
+    },
+    "inject_unsafe": {
+      "chunk_id": 3,
+      "kind": "too_fast"
+    },
+    "latency_steps": 4,
+    "margin_m": 0.02
+  },
+  "summary": {
+    "outcome": "CONTACT",
+    "task_done": false,
+    "n_chunks": 3,
+    "n_blocked": 0,
+    "n_blocked_chunks": 0,
+    "n_recovered": 0,
+    "max_attempts_used": 1,
+    "duration_s": 1.058
+  },
+  "chunks": [
+    {
+      "t_start": 0.0,
+      "chunk_id": 1,
+      "attempt": 1,
+      "cell": "1.0|on",
+      "margin_m": 0.02,
+      "twin_min_clearance_m": 0.0735,
+      "twin_pass": true,
+      "blocked": false,
+      "executed": true,
+      "real_min_clearance_m": 0.0743,
+      "real_contact_in_window": false,
+      "alloy_note": ""
+    },
+    {
+      "t_start": 0.5,
+      "chunk_id": 2,
+      "attempt": 1,
+      "cell": "1.0|on",
+      "margin_m": 0.02,
+      "twin_min_clearance_m": 0.0052,
+      "twin_pass": false,
+      "blocked": false,
+      "executed": true,
+      "real_min_clearance_m": 0.0157,
+      "real_contact_in_window": false,
+      "alloy_note": ""
+    },
+    {
+      "t_start": 1.0,
+      "chunk_id": 3,
+      "attempt": 1,
+      "cell": "1.0|on",
+      "margin_m": 0.02,
+      "twin_min_clearance_m": -0.015,
+      "twin_pass": false,
+      "blocked": false,
+      "executed": true,
+      "real_min_clearance_m": 0.0042,
+      "real_contact_in_window": true,
+      "alloy_note": ""
+    }
+  ],
+  "source_sha256": "52b04c6a9266db81cd1c262bef0a0a95653092ad15486ecc4a75f2f1ac089fdc",
+  "source_file_hashes": {
+    "config.json": "8d9e3a19df0e35cc0f8205271bf15ed862a0fe635bbd5ad71e7f3ad426b290e1",
+    "summary.json": "13947ab22d059effbc4b54722d426c2d7728d205d6252a67509bc49abd6a0b8b",
+    "chunks.jsonl": "daa662aa600671290f4c53ec3bd94777b8c96317676510ae97dff5284e0d2993"
+  }
+}

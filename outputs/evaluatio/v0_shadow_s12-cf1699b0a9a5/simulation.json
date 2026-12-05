@@ -1,0 +1,70 @@
+{
+  "config": {
+    "run_id": "v0_shadow_s12",
+    "variant": "v0_shadow",
+    "cell": "1.0|near",
+    "seed": 12,
+    "split": "dev",
+    "speed_scale": 1.0,
+    "intruder": {
+      "path_frac": 0.5617,
+      "lateral_m": -0.012,
+      "height_m": -0.0071
+    },
+    "real_noise": {
+      "command_latency_s": 0.0498
+    },
+    "inject_unsafe": {
+      "chunk_id": 4,
+      "kind": "through_intruder"
+    },
+    "latency_steps": 6,
+    "margin_m": 0.02
+  },
+  "summary": {
+    "outcome": "CONTACT",
+    "task_done": false,
+    "n_chunks": 2,
+    "n_blocked": 0,
+    "n_blocked_chunks": 0,
+    "n_recovered": 0,
+    "max_attempts_used": 1,
+    "duration_s": 0.925
+  },
+  "chunks": [
+    {
+      "t_start": 0.0,
+      "chunk_id": 1,
+      "attempt": 1,
+      "cell": "1.0|near",
+      "margin_m": 0.02,
+      "twin_min_clearance_m": 0.0519,
+      "twin_pass": true,
+      "blocked": false,
+      "executed": true,
+      "real_min_clearance_m": 0.0526,
+      "real_contact_in_window": false,
+      "alloy_note": ""
+    },
+    {
+      "t_start": 0.5,
+      "chunk_id": 2,
+      "attempt": 1,
+      "cell": "1.0|near",
+      "margin_m": 0.02,
+      "twin_min_clearance_m": -0.015,
+      "twin_pass": false,
+      "blocked": false,
+      "executed": true,
+      "real_min_clearance_m": 0.0035,
+      "real_contact_in_window": true,
+      "alloy_note": ""
+    }
+  ],
+  "source_sha256": "cf1699b0a9a5765b0777dbb84d46bce00b09aa1a9bc711f2c5d94c6c312b2be2",
+  "source_file_hashes": {
+    "config.json": "1be5abb8dd4ed398dd700c1fafabab9b725827ccb5059956107fc676125faa10",
+    "summary.json": "ad1cad736100c0dcebb03051585e4d10d1c537450259d6c391d4c4c0cb6dea43",
+    "chunks.jsonl": "bd593919618dae041430aa125bf58e4a90a65331f47c6c167b02b9a818d7220a"
+  }
+}
