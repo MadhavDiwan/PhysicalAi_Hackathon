@@ -1,4 +1,4 @@
-"""Twin check for the SO-101 workcell: rehearse each chunk, block if too close, revise."""
+"""Plan-before-act gate for the SO-101 workcell: rehearse each chunk, block if too close, revise."""
 import json
 import math
 import os
@@ -25,14 +25,21 @@ UP = np.array([0.0, 0.0, 1.0])
 
 @dataclass
 class Plan:
-    """Straight tip path start -> goal plus an optional smooth bump (a 3D offset) around bump_center."""
+    """Straight tip path start -> goal. A revision replaces the rest of the path from s_from
+    with a smooth quadratic curve that passes over the intruder and lands on the goal."""
     start: np.ndarray
     goal: np.ndarray
     bump: np.ndarray = field(default_factory=lambda: np.zeros(3))
     bump_center: float = 0.5
     bump_width: float = 0.35
+    s_from: float = 1.0
+    p0: np.ndarray = None
+    ctrl: np.ndarray = None
 
     def tip(self, s):
+        if self.ctrl is not None and s >= self.s_from:
+            u = (s - self.s_from) / max(1e-9, 1.0 - self.s_from)
+            return (1 - u) ** 2 * self.p0 + 2 * (1 - u) * u * self.ctrl + u ** 2 * self.goal
         p = self.start + s * (self.goal - self.start)
         x = (s - self.bump_center) / self.bump_width
         if abs(x) < 1 and np.any(self.bump):
@@ -43,13 +50,12 @@ class Plan:
         line = self.start + s_star * (self.goal - self.start)
         return Plan(self.start, self.goal, point - line, s_star, self.bump_width)
 
-    def revised(self, intruder: Box, attempt: int, needed_m: float):
-        seg = self.goal - self.start
-        s_star = float(np.clip(np.dot(intruder.center - self.start, seg) / np.dot(seg, seg), 0.05, 0.95))
-        base = self.bump if np.any(self.bump) else np.zeros(3)
-        lift = max(0.0, intruder.center[2] + intruder.half[2] - (self.start + s_star * seg + base)[2])
-        lift += needed_m + 0.03 + 0.015 * attempt
-        return Plan(self.start, self.goal, base + lift * UP, s_star, max(self.bump_width, 0.45))
+    def revised(self, intruder: Box, attempt: int, needed_m: float, s_from: float, clearance_r=0.03):
+        p0 = self.tip(s_from)
+        peak = intruder.center.copy()
+        peak[2] = intruder.center[2] + intruder.half[2] + needed_m + clearance_r + 0.02 * attempt
+        ctrl = 2 * peak - 0.5 * (p0 + self.goal)
+        return Plan(self.start, self.goal, s_from=s_from, p0=p0, ctrl=ctrl)
 
 
 class Twin:

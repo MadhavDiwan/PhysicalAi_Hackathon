@@ -22,7 +22,9 @@ def test_plan_endpoints_and_revision_lifts_over_intruder():
     twin = Twin(samples=50)
     grip = lambda tip, s: tip + np.array([0, 0, 0.05])
     before = twin.rehearse(p, 0, 1, grip, box)
-    after = twin.rehearse(p.revised(box, 1, 0.02), 0, 1, grip, box)
+    r = p.revised(box, 1, 0.02, 0.0)
+    after = twin.rehearse(r, 0, 1, grip, box)
+    assert np.allclose(r.tip(0), start) and np.allclose(r.tip(1), goal)
     assert before < 0 < 0.02 <= after
 
 
@@ -52,3 +54,12 @@ def test_chunk_log_summary():
         s = log.close("SAFE", True, 2.0)
         assert s["n_blocked_chunks"] == 1 and s["n_recovered"] == 1
         assert json.load(open(os.path.join(log.dir, "config.json")))["cell"] == "1.0|on"
+
+
+def test_revision_is_continuous_from_current_point():
+    p = Plan(np.array([0.0, 0, 0.5]), np.array([0.3, 0, 0.45]))
+    box = Box(np.array([0.15, 0, 0.48]), np.full(3, 0.02))
+    r = p.revised(box, 1, 0.02, 0.3)
+    assert np.allclose(r.tip(0.3), p.tip(0.3))
+    assert np.allclose(r.tip(1.0), p.goal)
+    assert max(r.tip(s)[2] for s in np.linspace(0.3, 1, 50)) < 0.65

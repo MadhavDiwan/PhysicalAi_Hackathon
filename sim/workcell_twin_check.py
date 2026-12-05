@@ -175,7 +175,7 @@ def so101_workcell_twin_check(
             if blocked:
                 log.chunk(**row, real_min_clearance_m=None, real_contact_in_window=None,
                           alloy_note="lift path over intruder")
-                chunk_plan = chunk_plan.revised(intruder, attempt, gate.margin)
+                chunk_plan = chunk_plan.revised(intruder, attempt, gate.margin, min_jerk(s0), GRIP_R + 0.01)
                 plan = chunk_plan
                 attempt += 1
                 continue
