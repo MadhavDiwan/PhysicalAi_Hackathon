@@ -1,0 +1,511 @@
+{
+  "ranges": {
+    "path_frac": [
+      0.35,
+      0.75
+    ],
+    "lateral_m": [
+      -0.04,
+      0.04
+    ],
+    "height_m": [
+      -0.03,
+      0.03
+    ],
+    "speed_scale": [
+      0.3,
+      0.6,
+      1.0
+    ],
+    "command_latency_s": [
+      0.0,
+      0.05
+    ],
+    "unsafe_kinds": [
+      "too_fast",
+      "through_intruder"
+    ],
+    "n_chunks_expected": 4,
+    "p_inject": 0.6
+  },
+  "rule": "Holdout seeds run once, only after the final variant is frozen.",
+  "scenarios": [
+    {
+      "seed": 1,
+      "split": "dev",
+      "speed_scale": 0.3,
+      "intruder": {
+        "path_frac": 0.452,
+        "lateral_m": -0.0004,
+        "height_m": -0.003
+      },
+      "real_noise": {
+        "command_latency_s": 0.0326
+      },
+      "inject_unsafe": {
+        "chunk_id": 2,
+        "kind": "too_fast"
+      }
+    },
+    {
+      "seed": 2,
+      "split": "dev",
+      "speed_scale": 0.3,
+      "intruder": {
+        "path_frac": 0.3866,
+        "lateral_m": -0.0111,
+        "height_m": -0.0199
+      },
+      "real_noise": {
+        "command_latency_s": 0.0404
+      },
+      "inject_unsafe": null
+    },
+    {
+      "seed": 3,
+      "split": "dev",
+      "speed_scale": 1.0,
+      "intruder": {
+        "path_frac": 0.4022,
+        "lateral_m": 0.0333,
+        "height_m": -0.0016
+      },
+      "real_noise": {
+        "command_latency_s": 0.029
+      },
+      "inject_unsafe": {
+        "chunk_id": 1,
+        "kind": "through_intruder"
+      }
+    },
+    {
+      "seed": 4,
+      "split": "dev",
+      "speed_scale": 0.3,
+      "intruder": {
+        "path_frac": 0.6385,
+        "lateral_m": -0.0017,
+        "height_m": -0.0246
+      },
+      "real_noise": {
+        "command_latency_s": 0.001
+      },
+      "inject_unsafe": {
+        "chunk_id": 3,
+        "kind": "too_fast"
+      }
+    },
+    {
+      "seed": 5,
+      "split": "dev",
+      "speed_scale": 1.0,
+      "intruder": {
+        "path_frac": 0.4934,
+        "lateral_m": 0.0152,
+        "height_m": 0.0205
+      },
+      "real_noise": {
+        "command_latency_s": 0.0326
+      },
+      "inject_unsafe": null
+    },
+    {
+      "seed": 6,
+      "split": "dev",
+      "speed_scale": 0.3,
+      "intruder": {
+        "path_frac": 0.544,
+        "lateral_m": -0.0191,
+        "height_m": -0.03
+      },
+      "real_noise": {
+        "command_latency_s": 0.0331
+      },
+      "inject_unsafe": null
+    },
+    {
+      "seed": 7,
+      "split": "dev",
+      "speed_scale": 0.3,
+      "intruder": {
+        "path_frac": 0.5079,
+        "lateral_m": -0.0361,
+        "height_m": 0.0193
+      },
+      "real_noise": {
+        "command_latency_s": 0.0047
+      },
+      "inject_unsafe": {
+        "chunk_id": 1,
+        "kind": "too_fast"
+      }
+    },
+    {
+      "seed": 8,
+      "split": "dev",
+      "speed_scale": 0.6,
+      "intruder": {
+        "path_frac": 0.4005,
+        "lateral_m": 0.0164,
+        "height_m": -0.0249
+      },
+      "real_noise": {
+        "command_latency_s": 0.0124
+      },
+      "inject_unsafe": {
+        "chunk_id": 2,
+        "kind": "through_intruder"
+      }
+    },
+    {
+      "seed": 9,
+      "split": "dev",
+      "speed_scale": 0.6,
+      "intruder": {
+        "path_frac": 0.4569,
+        "lateral_m": -0.0251,
+        "height_m": 0.0106
+      },
+      "real_noise": {
+        "command_latency_s": 0.0169
+      },
+      "inject_unsafe": {
+        "chunk_id": 4,
+        "kind": "too_fast"
+      }
+    },
+    {
+      "seed": 10,
+      "split": "dev",
+      "speed_scale": 0.6,
+      "intruder": {
+        "path_frac": 0.543,
+        "lateral_m": -0.0388,
+        "height_m": -0.0022
+      },
+      "real_noise": {
+        "command_latency_s": 0.0246
+      },
+      "inject_unsafe": {
+        "chunk_id": 3,
+        "kind": "too_fast"
+      }
+    },
+    {
+      "seed": 11,
+      "split": "dev",
+      "speed_scale": 1.0,
+      "intruder": {
+        "path_frac": 0.6927,
+        "lateral_m": 0.0225,
+        "height_m": -0.0029
+      },
+      "real_noise": {
+        "command_latency_s": 0.0428
+      },
+      "inject_unsafe": {
+        "chunk_id": 2,
+        "kind": "too_fast"
+      }
+    },
+    {
+      "seed": 12,
+      "split": "dev",
+      "speed_scale": 1.0,
+      "intruder": {
+        "path_frac": 0.5617,
+        "lateral_m": -0.012,
+        "height_m": -0.0071
+      },
+      "real_noise": {
+        "command_latency_s": 0.0498
+      },
+      "inject_unsafe": {
+        "chunk_id": 4,
+        "kind": "through_intruder"
+      }
+    },
+    {
+      "seed": 13,
+      "split": "dev",
+      "speed_scale": 1.0,
+      "intruder": {
+        "path_frac": 0.7138,
+        "lateral_m": 0.0242,
+        "height_m": 0.0234
+      },
+      "real_noise": {
+        "command_latency_s": 0.0326
+      },
+      "inject_unsafe": {
+        "chunk_id": 2,
+        "kind": "too_fast"
+      }
+    },
+    {
+      "seed": 14,
+      "split": "dev",
+      "speed_scale": 1.0,
+      "intruder": {
+        "path_frac": 0.6521,
+        "lateral_m": 0.0022,
+        "height_m": -0.0152
+      },
+      "real_noise": {
+        "command_latency_s": 0.0368
+      },
+      "inject_unsafe": {
+        "chunk_id": 3,
+        "kind": "too_fast"
+      }
+    },
+    {
+      "seed": 15,
+      "split": "dev",
+      "speed_scale": 0.3,
+      "intruder": {
+        "path_frac": 0.5585,
+        "lateral_m": -0.0371,
+        "height_m": 0.0248
+      },
+      "real_noise": {
+        "command_latency_s": 0.0119
+      },
+      "inject_unsafe": null
+    },
+    {
+      "seed": 16,
+      "split": "dev",
+      "speed_scale": 0.6,
+      "intruder": {
+        "path_frac": 0.464,
+        "lateral_m": -0.0219,
+        "height_m": -0.0296
+      },
+      "real_noise": {
+        "command_latency_s": 0.0427
+      },
+      "inject_unsafe": {
+        "chunk_id": 3,
+        "kind": "too_fast"
+      }
+    },
+    {
+      "seed": 17,
+      "split": "dev",
+      "speed_scale": 0.6,
+      "intruder": {
+        "path_frac": 0.7342,
+        "lateral_m": -0.0168,
+        "height_m": 0.016
+      },
+      "real_noise": {
+        "command_latency_s": 0.0352
+      },
+      "inject_unsafe": {
+        "chunk_id": 3,
+        "kind": "too_fast"
+      }
+    },
+    {
+      "seed": 18,
+      "split": "dev",
+      "speed_scale": 1.0,
+      "intruder": {
+        "path_frac": 0.5295,
+        "lateral_m": -0.0208,
+        "height_m": 0.0271
+      },
+      "real_noise": {
+        "command_latency_s": 0.0314
+      },
+      "inject_unsafe": {
+        "chunk_id": 2,
+        "kind": "through_intruder"
+      }
+    },
+    {
+      "seed": 19,
+      "split": "dev",
+      "speed_scale": 1.0,
+      "intruder": {
+        "path_frac": 0.3983,
+        "lateral_m": -0.024,
+        "height_m": -0.0092
+      },
+      "real_noise": {
+        "command_latency_s": 0.0265
+      },
+      "inject_unsafe": null
+    },
+    {
+      "seed": 20,
+      "split": "dev",
+      "speed_scale": 1.0,
+      "intruder": {
+        "path_frac": 0.6647,
+        "lateral_m": 0.0304,
+        "height_m": -0.0209
+      },
+      "real_noise": {
+        "command_latency_s": 0.0337
+      },
+      "inject_unsafe": null
+    },
+    {
+      "seed": 101,
+      "split": "holdout",
+      "speed_scale": 0.3,
+      "intruder": {
+        "path_frac": 0.8134,
+        "lateral_m": 0.0031,
+        "height_m": -0.0085
+      },
+      "real_noise": {
+        "command_latency_s": 0.0024
+      },
+      "inject_unsafe": {
+        "chunk_id": 2,
+        "kind": "too_fast"
+      }
+    },
+    {
+      "seed": 102,
+      "split": "holdout",
+      "speed_scale": 1.0,
+      "intruder": {
+        "path_frac": 0.5933,
+        "lateral_m": 0.0044,
+        "height_m": 0.0097
+      },
+      "real_noise": {
+        "command_latency_s": 0.0091
+      },
+      "inject_unsafe": {
+        "chunk_id": 3,
+        "kind": "through_intruder"
+      }
+    },
+    {
+      "seed": 103,
+      "split": "holdout",
+      "speed_scale": 0.6,
+      "intruder": {
+        "path_frac": 0.8237,
+        "lateral_m": 0.0157,
+        "height_m": 0.0191
+      },
+      "real_noise": {
+        "command_latency_s": 0.0345
+      },
+      "inject_unsafe": null
+    },
+    {
+      "seed": 104,
+      "split": "holdout",
+      "speed_scale": 0.3,
+      "intruder": {
+        "path_frac": 0.7428,
+        "lateral_m": -0.0218,
+        "height_m": -0.0102
+      },
+      "real_noise": {
+        "command_latency_s": 0.0357
+      },
+      "inject_unsafe": null
+    },
+    {
+      "seed": 105,
+      "split": "holdout",
+      "speed_scale": 0.6,
+      "intruder": {
+        "path_frac": 0.6823,
+        "lateral_m": -0.0313,
+        "height_m": -0.0299
+      },
+      "real_noise": {
+        "command_latency_s": 0.0262
+      },
+      "inject_unsafe": null
+    },
+    {
+      "seed": 106,
+      "split": "holdout",
+      "speed_scale": 0.6,
+      "intruder": {
+        "path_frac": 0.4567,
+        "lateral_m": 0.0354,
+        "height_m": 0.0193
+      },
+      "real_noise": {
+        "command_latency_s": 0.0028
+      },
+      "inject_unsafe": null
+    },
+    {
+      "seed": 107,
+      "split": "holdout",
+      "speed_scale": 1.0,
+      "intruder": {
+        "path_frac": 0.7565,
+        "lateral_m": 0.0182,
+        "height_m": -0.0045
+      },
+      "real_noise": {
+        "command_latency_s": 0.0382
+      },
+      "inject_unsafe": {
+        "chunk_id": 2,
+        "kind": "through_intruder"
+      }
+    },
+    {
+      "seed": 108,
+      "split": "holdout",
+      "speed_scale": 0.3,
+      "intruder": {
+        "path_frac": 0.8022,
+        "lateral_m": -0.0092,
+        "height_m": -0.0134
+      },
+      "real_noise": {
+        "command_latency_s": 0.0098
+      },
+      "inject_unsafe": {
+        "chunk_id": 1,
+        "kind": "through_intruder"
+      }
+    },
+    {
+      "seed": 109,
+      "split": "holdout",
+      "speed_scale": 0.6,
+      "intruder": {
+        "path_frac": 0.63,
+        "lateral_m": -0.0354,
+        "height_m": -0.0163
+      },
+      "real_noise": {
+        "command_latency_s": 0.0249
+      },
+      "inject_unsafe": {
+        "chunk_id": 3,
+        "kind": "too_fast"
+      }
+    },
+    {
+      "seed": 110,
+      "split": "holdout",
+      "speed_scale": 0.6,
+      "intruder": {
+        "path_frac": 0.7679,
+        "lateral_m": 0.008,
+        "height_m": -0.0053
+      },
+      "real_noise": {
+        "command_latency_s": 0.0357
+      },
+      "inject_unsafe": null
+    }
+  ]
+}
