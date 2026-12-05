@@ -35,7 +35,7 @@ def main(root):
         w = worst(ch) if len(ch) >= MIN_CHUNKS else global_worst
         margins[cell] = round(max(BASE_M, w + PAD_M), 4)
         print(f"{cell},{len(ch)},{sum(c['real_contact_in_window'] for c in ch)},{w:.4f},{margins[cell]}")
-    out = os.path.join("team", "configs", "margins.json")
+    out = os.path.join("sim", "twin_margins.json")
     json.dump({"source": root, "trained_on": "v0_shadow dev", "margins": margins}, open(out, "w"), indent=2)
     print("->", out)
 

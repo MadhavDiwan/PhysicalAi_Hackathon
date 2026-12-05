@@ -4,7 +4,7 @@ import tempfile
 
 import numpy as np
 
-from team.gate.gate import Box, ChunkLog, Gate, LatencyBuffer, Plan, Twin
+from sim.twin_gate import Box, ChunkLog, Gate, LatencyBuffer, Plan, Twin
 
 
 def test_box_distance():

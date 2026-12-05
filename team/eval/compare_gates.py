@@ -43,7 +43,7 @@ def outcome_stats(runs):
 
 
 def main(root, split):
-    mpath = os.path.join("team", "configs", "margins.json")
+    mpath = os.path.join("sim", "twin_margins.json")
     margins = json.load(open(mpath))["margins"] if os.path.exists(mpath) else {"default": FIXED_M}
     runs = {v: load(root, v, split) for v in VARIANTS}
     if not runs["v0_shadow"]:

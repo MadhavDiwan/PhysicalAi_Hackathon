@@ -4,8 +4,8 @@ import os
 import random
 import sys
 
-from team.configs.make_scenarios import DEV_SEEDS, HOLDOUT_SEEDS, scenario
-from team.gate.gate import cell_key
+from sim.twin_scenarios import DEV_SEEDS, HOLDOUT_SEEDS, scenario
+from sim.twin_gate import cell_key
 
 N_CHUNKS, MAX_ATTEMPTS, TOUCH_M = 4, 3, 0.005
 VARIANTS = {"v0_shadow": None, "v1_fixed": "fixed", "v2_calibrated": "calibrated"}
@@ -68,7 +68,7 @@ def main():
     calibrated = "--calibrated" in sys.argv
     margins = {}
     if calibrated:
-        margins = json.load(open(os.path.join("team", "configs", "margins.json")))["margins"]
+        margins = json.load(open(os.path.join("sim", "twin_margins.json")))["margins"]
     names = ["v2_calibrated"] if calibrated else ["v0_shadow", "v1_fixed"]
     for v in names:
         for seed in DEV_SEEDS + HOLDOUT_SEEDS:

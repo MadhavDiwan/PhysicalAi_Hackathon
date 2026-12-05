@@ -8,8 +8,8 @@ from sim.motion import WebmVideo, dls, min_jerk, rgb_frame
 from sim.workcell import (ARM, CUBES, DROP_M, DT, HOVER_GAP_M, IK_DAMPING, IK_GAIN, IK_MAX_STEP_RAD,
                           ROBOT_YAW_DEG, SETTLE_S, VIDEO_EVERY, _repair_transform_order)
 from so101.recording import KEYS, dof_indices, to_sim
-from team.configs.make_scenarios import scenario as make_scenario
-from team.gate.gate import (TOUCH_M, Box, ChunkLog, Gate, LatencyBuffer, Plan, Twin, cell_key,
+from sim.twin_scenarios import scenario as make_scenario
+from sim.twin_gate import (TOUCH_M, Box, ChunkLog, Gate, LatencyBuffer, Plan, Twin, cell_key,
                             load_margins, real_clearance)
 
 REACH_BASE_S = 2.0
@@ -49,7 +49,7 @@ def so101_workcell_twin_check(
     latency_steps = round(sc["real_noise"]["command_latency_s"] / DT)
     margins = {"default": 0.02}
     if variant == "calibrated":
-        margins = load_margins(str(Path(__file__).resolve().parents[1] / "team" / "configs" / "margins.json"))
+        margins = load_margins(str(Path(__file__).resolve().parent / "twin_margins.json"))
     gate = Gate(margins, cell_key(sc), enabled=variant != "shadow")
     twin = Twin(TIP_R, GRIP_R)
     log = ChunkLog("outputs/twin_check", VARIANT_DIR[variant], sc, {"latency_steps": latency_steps, "margin_m": gate.margin})

@@ -48,7 +48,7 @@ def main():
         "scenarios": [scenario(s) for s in DEV_SEEDS] +
                      [scenario(s, holdout=True) for s in HOLDOUT_SEEDS],
     }
-    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scenarios.json")
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "team", "configs", "scenarios.json")
     with open(path, "w") as f:
         json.dump(out, f, indent=2)
     dev = [s for s in out["scenarios"] if s["split"] == "dev"]
