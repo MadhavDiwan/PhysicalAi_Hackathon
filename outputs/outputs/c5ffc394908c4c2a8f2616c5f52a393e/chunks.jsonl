@@ -1,3 +1,0 @@
-{"t_start": 0.0, "chunk_id": 1, "attempt": 1, "cell": "1.0|near", "margin_m": 0.02, "twin_min_clearance_m": 0.0443, "twin_pass": true, "blocked": false, "executed": true, "real_min_clearance_m": 0.0452, "real_contact_in_window": false, "alloy_note": ""}
-{"t_start": 0.5, "chunk_id": 2, "attempt": 1, "cell": "1.0|near", "margin_m": 0.02, "twin_min_clearance_m": 0.0065, "twin_pass": false, "blocked": false, "executed": true, "real_min_clearance_m": 0.0287, "real_contact_in_window": false, "alloy_note": ""}
-{"t_start": 0.75, "chunk_id": 3, "attempt": 1, "cell": "1.0|near", "margin_m": 0.02, "twin_min_clearance_m": -0.0108, "twin_pass": false, "blocked": false, "executed": true, "real_min_clearance_m": 0.0048, "real_contact_in_window": true, "alloy_note": ""}

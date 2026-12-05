@@ -1,0 +1,136 @@
+{
+  "margin_m": 0.02,
+  "twin_detector_shadow_dev": {
+    "chunks": 46,
+    "contacts": 20,
+    "caught": 20,
+    "missed": 0,
+    "false_alarm": 9,
+    "safe": 26,
+    "gap_real_minus_twin_mm": {
+      "min": 0.0,
+      "median": 3.4,
+      "max": 29.2
+    },
+    "optimistic_chunks": 0
+  },
+  "before_after_dev": {
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      19,
+      20
+    ],
+    "n": 19,
+    "no_gate_contact": 19,
+    "gate_contact": 0,
+    "gate_safe": 12,
+    "gate_safe_stop": 7,
+    "gate_task_done": 2
+  },
+  "before_after_holdout": {
+    "seeds": [
+      108,
+      109,
+      110
+    ],
+    "n": 3,
+    "no_gate_contact": 3,
+    "gate_contact": 0,
+    "gate_safe": 1,
+    "gate_safe_stop": 2,
+    "gate_task_done": 0
+  },
+  "gated_runs": 22,
+  "gated_executed_chunks": 69,
+  "false_safe": {
+    "count": 9,
+    "all_after_revision": true,
+    "closest_real_mm": 5.9,
+    "chunks": [
+      {
+        "seed": 1,
+        "chunk": 3,
+        "after_revision": true,
+        "twin_mm": 30.5,
+        "real_mm": 18.1
+      },
+      {
+        "seed": 6,
+        "chunk": 4,
+        "after_revision": true,
+        "twin_mm": 46.3,
+        "real_mm": 18.5
+      },
+      {
+        "seed": 7,
+        "chunk": 3,
+        "after_revision": true,
+        "twin_mm": 26.8,
+        "real_mm": 10.7
+      },
+      {
+        "seed": 9,
+        "chunk": 3,
+        "after_revision": true,
+        "twin_mm": 26.1,
+        "real_mm": 12.4
+      },
+      {
+        "seed": 10,
+        "chunk": 4,
+        "after_revision": true,
+        "twin_mm": 46.5,
+        "real_mm": 11.0
+      },
+      {
+        "seed": 12,
+        "chunk": 3,
+        "after_revision": true,
+        "twin_mm": 21.2,
+        "real_mm": 5.9
+      },
+      {
+        "seed": 12,
+        "chunk": 4,
+        "after_revision": true,
+        "twin_mm": 35.0,
+        "real_mm": 9.2
+      },
+      {
+        "seed": 15,
+        "chunk": 3,
+        "after_revision": true,
+        "twin_mm": 23.2,
+        "real_mm": 6.4
+      },
+      {
+        "seed": 109,
+        "chunk": 4,
+        "after_revision": true,
+        "twin_mm": 32.4,
+        "real_mm": 7.0
+      }
+    ]
+  },
+  "optimistic": {
+    "count": 28,
+    "after_revision": 28,
+    "max_mm": 38.2
+  }
+}
